@@ -52,11 +52,11 @@ h1{font-weight:600;font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.3;lette
 
 .stage{display:grid;margin-top:clamp(26px,6vh,64px)}
 .view{grid-area:1/1;visibility:hidden;opacity:0}
-.look:has(#t10:checked) .read,.look:has(#t60:checked) .read,.look:has(#tlong:checked) .me{visibility:visible;opacity:1}
+.look:has(#t10:checked) .read,.look:has(#tstory:checked) .read,.look:has(#tideas:checked) .me{visibility:visible;opacity:1}
 
 .tag{display:grid;margin-bottom:clamp(8px,1.6vh,16px);font-weight:600;font-size:1.0625rem}
 .tag span{grid-area:1/1;opacity:0}
-.look:has(#t10:checked) .t2,.look:has(#t60:checked) .t3{opacity:1}
+.look:has(#t10:checked) .t2,.look:has(#tstory:checked) .t3{opacity:1}
 
 .field{position:relative;isolation:isolate;max-width:fit-content}
 .gaze{position:absolute;inset:0;width:100%;height:100%;overflow:visible;z-index:-1;opacity:0;transition:opacity .35s}
@@ -65,17 +65,17 @@ h1{font-weight:600;font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.3;lette
 .gaze circle{fill:var(--citron)}
 .gaze path{fill:none;stroke:var(--line);stroke-width:1.25}
 .gaze text{font:600 13px "Instrument Sans",Arial,sans-serif;fill:var(--ink);text-anchor:middle}
-.look:has(#t10:checked) .g10,.look:has(#t60:checked) .g60{opacity:1}
+.look:has(#t10:checked) .g10,.look:has(#tstory:checked) .g60{opacity:1}
 .brief{font-family:Newsreader,Georgia,serif;font-optical-sizing:auto;letter-spacing:-.02em;line-height:1.28;font-size:clamp(1.4375rem,min(3.2vw,5vh),3.25rem);max-width:24.5em}
 .brief b,.brief i{font:inherit;transition:color .5s}
 .mark{border-radius:3px;transition:background .2s}
 .look:has(#t10:checked) .brief i{color:var(--faded)}
 .look:has(#t10:checked) .brief:hover i{color:#74677b!important}
-.look:has(#t60:checked) .brief i{color:var(--ink)}
+.look:has(#tstory:checked) .brief i{color:var(--ink)}
 
 .under{display:grid;margin-top:clamp(24px,5vh,52px)}
 .under>*{grid-area:1/1;visibility:hidden;opacity:0}
-.look:has(#t10:checked) .say,.look:has(#t60:checked) .notes{visibility:visible;opacity:1}
+.look:has(#t10:checked) .say,.look:has(#tstory:checked) .notes{visibility:visible;opacity:1}
 .say{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:10px 48px}
 .say p:first-child{font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.45;max-width:27em}
 .aside{color:var(--soft);font-size:.9375rem}
@@ -84,7 +84,7 @@ h1{font-weight:600;font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.3;lette
 .look .notes a{display:inline;color:inherit;padding:0;margin:0;min-height:0;line-height:inherit;font-weight:inherit}
 .notes strong{display:block;line-height:24px;width:fit-content;margin-bottom:4px;color:var(--ink);font-weight:600;transition:background .2s;counter-increment:n}
 .notes li:not(.n5) strong::before{content:counter(n);display:inline-grid;place-items:center;width:24px;height:24px;margin-right:8px;border-radius:50%;background:var(--citron);font-size:.8125rem;line-height:1}
-.look:has(#t60:checked):has(.n1:hover) .p1,.look:has(#t60:checked) .p1:hover{background:var(--citron)}.look:has(#t60:checked):has(.p1:hover) .n1 strong{background:var(--citron)}.look:has(#t60:checked):has(.n2:hover) .p2,.look:has(#t60:checked) .p2:hover{background:var(--citron)}.look:has(#t60:checked):has(.p2:hover) .n2 strong{background:var(--citron)}.look:has(#t60:checked):has(.n3:hover) .p3,.look:has(#t60:checked) .p3:hover{background:var(--citron)}.look:has(#t60:checked):has(.p3:hover) .n3 strong{background:var(--citron)}.look:has(#t60:checked):has(.n4:hover) .p4,.look:has(#t60:checked) .p4:hover{background:var(--citron)}.look:has(#t60:checked):has(.p4:hover) .n4 strong{background:var(--citron)}
+.look:has(#tstory:checked):has(.n1:hover) .p1,.look:has(#tstory:checked) .p1:hover{background:var(--citron)}.look:has(#tstory:checked):has(.p1:hover) .n1 strong{background:var(--citron)}.look:has(#tstory:checked):has(.n2:hover) .p2,.look:has(#tstory:checked) .p2:hover{background:var(--citron)}.look:has(#tstory:checked):has(.p2:hover) .n2 strong{background:var(--citron)}.look:has(#tstory:checked):has(.n3:hover) .p3,.look:has(#tstory:checked) .p3:hover{background:var(--citron)}.look:has(#tstory:checked):has(.p3:hover) .n3 strong{background:var(--citron)}.look:has(#tstory:checked):has(.n4:hover) .p4,.look:has(#tstory:checked) .p4:hover{background:var(--citron)}.look:has(#tstory:checked):has(.p4:hover) .n4 strong{background:var(--citron)}
 
 .me{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:clamp(32px,5vw,88px);align-content:start}
 .me section{display:grid;grid-template-rows:subgrid;grid-row:span 3;align-content:start}
@@ -111,7 +111,7 @@ a:hover{text-decoration-color:var(--ink);text-decoration-thickness:2px}
 a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 
 /* only the open view takes up space, so the footer always sits right under it */
-.look:has(#tlong:checked) .read,.look:not(:has(#tlong:checked)) .me,.look:has(#t10:checked) .notes,.look:has(#t60:checked) .say{display:none}
+.look:has(#tideas:checked) .read,.look:not(:has(#tideas:checked)) .me,.look:has(#t10:checked) .notes,.look:has(#tstory:checked) .say{display:none}
 
 @media (max-width:860px){.soon{width:100%;margin-left:0}}
 @media (max-width:980px){
@@ -152,13 +152,13 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
     <div class="ask">
       <p class="q" aria-hidden="true">How long do you have?</p>
       <input type="radio" name="look" id="t10" checked><label for="t10">10 seconds</label>
-      <input type="radio" name="look" id="t60"><label for="t60">A minute</label>
-      <input type="radio" name="look" id="tlong"><label for="tlong">Longer</label>
+      <input type="radio" name="look" id="tideas"><label for="tideas">A minute</label>
+      <input type="radio" name="look" id="tstory"><label for="tstory">Longer</label>
       <p class="soon"><span>Full portfolio on its way.</span></p>
     </div>
     <div class="stage">
       <div class="view read">
-        <p class="tag"><span class="t1">My background</span><span class="t2" aria-hidden="true">The 10-second version</span><span class="t3" aria-hidden="true">The one-minute version</span></p>
+        <p class="tag"><span class="t1">My background</span><span class="t2" aria-hidden="true">The 10-second version</span><span class="t3" aria-hidden="true">The longer version</span></p>
         <div class="field">
           <svg class="gaze g10" aria-hidden="true"></svg>
           <svg class="gaze g60" aria-hidden="true"></svg>
@@ -224,11 +224,11 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   if(document.fonts&&document.fonts.ready)document.fonts.ready.then(draw);
   if(window.ResizeObserver){var w=0;new ResizeObserver(function(e){var n=e[0].contentRect.width;if(Math.abs(n-w)>.5){w=n;draw()}}).observe(field)}
   // Lets a link open at a chosen depth: debrachiang.com/#minute or /#longer
-  var m={'#minute':'t60','#longer':'tlong'};
+  var m={'#minute':'tideas','#longer':'tstory'};
   function go(){var e=document.getElementById(m[location.hash]||'t10');if(e)e.checked=true}
   go();addEventListener('hashchange',go);
   document.querySelector('.ask').addEventListener('change',function(e){
-    var h={t60:'#minute',tlong:'#longer'}[e.target.id];
+    var h={tideas:'#minute',tstory:'#longer'}[e.target.id];
     try{history.replaceState(null,'',h||location.pathname)}catch(_){}
   });
 })();
