@@ -142,7 +142,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 .x:hover{background:#ece8ee}
 .x svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round}
 .err{font-size:.9375rem;font-weight:500}.err:not(:empty){margin:22px 0 -18px}
-.done p{margin-bottom:22px}.done:focus{outline:0}
+.done p{margin-bottom:22px;text-wrap:balance}.done:focus{outline:0}
 
 @media (max-width:860px){.soon{width:100%;margin-left:0}}
 @media (max-width:980px){
@@ -213,10 +213,10 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   </fieldset>
 </main>
 <dialog class="note" tabindex="-1" autofocus aria-labelledby="nt">
+  <button type="button" class="x" aria-label="Close">
+    <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16"/></svg>
+  </button>
   <form novalidate>
-    <button type="button" class="x" aria-label="Close">
-      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16"/></svg>
-    </button>
     <h2 id="nt"><span>What’s on your mind?</span></h2>
     <label for="nm">Your message</label>
     <textarea id="nm" name="message" rows="5" required aria-describedby="nm-e"></textarea>
@@ -230,7 +230,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   </form>
   <div class="done" tabindex="-1" hidden>
     <h2><span>Got it.</span></h2>
-    <p>Thank you for writing. I'll get back to you soon.</p>
+    <p>Thank you for writing. I’ll get back to you soon.</p>
     <button type="button" class="send shut">Close</button>
   </div>
 </dialog>
