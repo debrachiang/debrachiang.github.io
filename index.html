@@ -159,7 +159,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   .me>.tag{margin-bottom:-32px}
   .me section{display:block;max-width:34rem}
 }
-@media (max-width:560px){.note{inset:auto 16px 16px;border-radius:24px;padding:24px 20px}.note h2{font-size:1.625rem;margin-right:28px}.note textarea,.note input[type=email]{font-size:1rem}.ico{width:32px;height:32px}.role,header a{font-size:.9375rem}.q{width:100%}.ask label{padding:0 15px}.gaze text{font-size:11px}}
+@media (max-width:560px){.note{inset:92px 16px auto;width:auto;max-width:none;max-height:calc(100dvh - 108px);border-radius:24px 6px 24px 24px;padding:24px 20px}.note h2{font-size:1.625rem;margin-right:28px}.note textarea,.note input[type=email]{font-size:1rem}.ico{width:32px;height:32px}.role,header a{font-size:.9375rem}.q{width:100%}.ask label{padding:0 15px}.gaze text{font-size:11px}}
 @media (prefers-contrast:more){:root{--faded:#7d7283;--soft:#3b2c43}}
 @media (prefers-reduced-motion:no-preference){
   .view,.under>*{transition:opacity .45s ease}
@@ -173,6 +173,9 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   .look:has(#tstory:checked) .num g{transform-box:fill-box;transform-origin:center;animation:fix .3s calc(var(--s)*1s) cubic-bezier(.2,.8,.3,1.2) backwards}
   .look:has(#tstory:checked) .notes li{animation:show .7s 2.3s ease backwards}
   .field.still .gaze *{animation:none!important}
+  /* The form opens out of the button that was pressed */
+  .note[open]{animation:open .26s cubic-bezier(.2,.8,.3,1);transform-origin:calc(100% - 20px) 0}
+  .note[open]::backdrop{animation:show .26s ease}
   /* A minute: .on is the first run, .again is the replay on hover, .wait holds the opening frame */
   .fig.wait *{animation-play-state:paused!important}
   .fig.on .b{animation:settle .55s var(--d) cubic-bezier(.3,0,.2,1) backwards}
@@ -188,6 +191,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   .f3.again .block{animation:lift 1s ease-in-out}
   .f3.again .gone{animation:pass 1s ease-in-out}
 }
+@keyframes open{from{opacity:0;transform:translateY(-10px) scale(.94)}}
 @keyframes show{from{opacity:0}}
 @keyframes settle{from{transform:rotate(var(--r))}}
 @keyframes stir{35%{transform:rotate(var(--r))}}
