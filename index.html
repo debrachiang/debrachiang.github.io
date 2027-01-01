@@ -28,7 +28,7 @@
   --soft:#665a6d;
   --faded:#c9c1cd;
   --line:#a698ae;
-  --citron:#e0e56c;   /* attention. Only ever marks where the eye should land */
+  --citron:#e0e56c;--err:#a8243f;   /* attention. Only ever marks where the eye should land */
   --edge:clamp(24px,5.2vw,88px);
 }
 *{box-sizing:border-box;margin:0}
@@ -97,7 +97,7 @@ h1{font-weight:600;font-size:clamp(1.375rem,1.9vw,1.75rem);line-height:1.3;lette
 @media (min-width:1000px){.me section:not(:last-child) h2{max-width:7em}}
 .me p{margin-top:.8em;color:var(--soft);font-size:1.0625rem;line-height:1.55;text-wrap:pretty}
 
-header a{display:inline-flex;align-items:baseline;gap:9px;text-decoration:none}
+header a{cursor:pointer;display:inline-flex;align-items:baseline;gap:9px;text-decoration:none}
 header a:hover .lk{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.3em}
 .ico{width:36px;height:36px;flex:none;align-self:center;margin:-7px 0}
 .ico .bub{fill:var(--citron)}
@@ -113,6 +113,37 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
 /* only the open view takes up space, so the footer always sits right under it */
 .look:has(#tideas:checked) .read,.look:not(:has(#tideas:checked)) .me,.look:has(#t10:checked) .notes,.look:has(#tstory:checked) .say{display:none}
 
+.note{position:fixed;inset:clamp(76px,11vh,104px) max(var(--edge),calc((100vw - 1560px)/2 + var(--edge))) auto auto;margin:0;width:min(400px,calc(100vw - 32px));max-height:calc(100dvh - 92px);overflow:auto;padding:28px;border:1px solid #8c7f93;border-radius:24px 6px 24px 24px;background:var(--paper);color:var(--ink);box-shadow:0 18px 50px rgba(43,22,51,.16)}
+.note:focus,.note:focus-visible{outline:0}
+.note::backdrop{background:rgba(246,244,247,.72)}
+.note h2{font-family:Newsreader,Georgia,serif;font-weight:400;font-size:1.75rem;line-height:1.15;letter-spacing:-.02em;margin:0 40px 18px 0}
+.note h2 span{padding:0 .22em .04em;margin-left:-.22em;background:linear-gradient(transparent 56%,var(--citron) 56%,var(--citron) 90%,transparent 90%)}
+.note label{display:block;margin-bottom:6px;font-weight:500;font-size:.9375rem}
+.note textarea,.note input[type=email]{transition:border-color .15s,box-shadow .18s ease-out,border-radius .18s ease-out;box-shadow:inset 0 0 0 0 var(--ink),0 0 0 var(--citron);display:block;width:100%;margin-bottom:16px;padding:11px 13px;border:1px solid #8c7f93;border-radius:10px;background:#fff;color:var(--ink);font:inherit}
+.note textarea{resize:vertical;min-height:112px}
+/* one line only: the field's own border turns dark (the clear outline is for high-contrast modes) */
+.note textarea:focus-visible,.note input:focus-visible{outline:2px solid transparent;border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.note textarea:focus-visible,.note input[type=email]:focus-visible{border-radius:3px 16px 16px 16px;box-shadow:inset 0 0 0 1px var(--ink),5px 5px 0 var(--citron)}
+@media (prefers-reduced-motion:reduce){.note textarea,.note input[type=email]{transition:none!important}}
+/* error state: color, an icon and words, so it never depends on color alone */
+.note textarea[aria-invalid=true],.note input[type=email][aria-invalid=true]{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err)}
+.note textarea[aria-invalid=true]:focus-visible,.note input[type=email][aria-invalid=true]:focus-visible{border-color:var(--err);box-shadow:inset 0 0 0 1px var(--err),5px 5px 0 #f1cfd6}
+.fe{display:flex;gap:7px;align-items:flex-start;margin:-4px 0 18px;color:var(--err);font-size:.9375rem;font-weight:500;line-height:1.4}
+.fe[hidden]{display:none}
+.fe svg{flex:none;width:16px;height:16px;margin-top:.17em;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.note .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-top:40px}
+.note .row p{display:flex;align-items:baseline;gap:12px;color:var(--soft);font-size:.9375rem}
+.note button{font:inherit;cursor:pointer}
+.note button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.send{min-height:44px;padding:0 24px;border:0;border-radius:22px;background:var(--ink);color:#fff;font-weight:500!important}
+.send:hover{background:#472a52}
+.send[disabled]{opacity:.6;cursor:default}
+.x{position:absolute;top:16px;right:16px;width:44px;height:44px;border:0;border-radius:50%;background:none;display:grid;place-items:center}
+.x:hover{background:#ece8ee}
+.x svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:1.75;stroke-linecap:round}
+.err{font-size:.9375rem;font-weight:500}.err:not(:empty){margin:22px 0 -18px}
+.done p{margin-bottom:22px}.done:focus{outline:0}
+
 @media (max-width:860px){.soon{width:100%;margin-left:0}}
 @media (max-width:980px){
   .brief{font-size:clamp(1.4375rem,4.4vw,2.5rem)}
@@ -120,7 +151,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   .me{grid-template-columns:minmax(0,1fr);row-gap:52px}
   .me section{display:block;max-width:34rem}
 }
-@media (max-width:560px){.ico{width:32px;height:32px}.role,header a{font-size:.9375rem}.q{width:100%}.ask label{padding:0 15px}.gaze text{font-size:11px}}
+@media (max-width:560px){.note{inset:auto 16px 16px;border-radius:24px;padding:24px 20px}.note h2{font-size:1.625rem;margin-right:28px}.note textarea,.note input[type=email]{font-size:1rem}.ico{width:32px;height:32px}.role,header a{font-size:.9375rem}.q{width:100%}.ask label{padding:0 15px}.gaze text{font-size:11px}}
 @media (prefers-contrast:more){:root{--faded:#7d7283;--soft:#3b2c43}}
 @media (prefers-reduced-motion:no-preference){
   .view,.under>*{transition:opacity .45s ease}
@@ -145,7 +176,7 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
       <h1>Debra Chiang</h1>
       <p class="role">Senior UX designer</p>
     </div>
-    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/debrachiang" aria-label="Message me on LinkedIn"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="bub" d="M16 3a12.5 12.5 0 1 1-5.6 23.7C8.6 28.3 6 29.3 3.4 29.4c1.500-1.500 2.500-3.400 2.800-5.600A12.500 12.500 0 0 1 16 3Z"/><path class="ln" d="M11.200 18.100 20.800 12.900"/></svg><span class="lk">Message me</span></a>
+    <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/debrachiang" aria-label="Message me on LinkedIn, opens in a new tab"><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><path class="bub" d="M16 3a12.5 12.5 0 1 1-5.6 23.7C8.6 28.3 6 29.3 3.4 29.4c1.500-1.500 2.500-3.400 2.800-5.600A12.500 12.500 0 0 1 16 3Z"/><path class="ln" d="M11.200 18.100 20.800 12.900"/></svg><span class="lk">Message me</span></a>
   </header>
   <fieldset class="look">
     <legend class="sr">How long do you have?</legend>
@@ -181,6 +212,28 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
     </div>
   </fieldset>
 </main>
+<dialog class="note" tabindex="-1" autofocus aria-labelledby="nt">
+  <form novalidate>
+    <button type="button" class="x" aria-label="Close">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 4 16 16M16 4 4 16"/></svg>
+    </button>
+    <h2 id="nt"><span>What’s on your mind?</span></h2>
+    <label for="nm">Your message</label>
+    <textarea id="nm" name="message" rows="5" required aria-describedby="nm-e"></textarea>
+    <p class="fe" id="nm-e" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.300v4.400M8 11.300v.1"/></svg><span></span></p>
+    <label for="ne">Your email</label>
+    <input id="ne" name="email" type="email" autocomplete="email" required aria-describedby="ne-e">
+    <p class="fe" id="ne-e" hidden><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7"/><path d="M8 4.300v4.400M8 11.300v.1"/></svg><span></span></p>
+    <input type="checkbox" name="botcheck" tabindex="-1" aria-hidden="true" hidden>
+    <p class="err" role="alert"></p>
+    <div class="row"><button class="send">Send</button><p><span>Or</span> <a target="_blank" rel="noopener" href="https://www.linkedin.com/in/debrachiang">find me on LinkedIn</a></p></div>
+  </form>
+  <div class="done" tabindex="-1" hidden>
+    <h2><span>Got it.</span></h2>
+    <p>Thank you for writing. I’ll reply by email soon.</p>
+    <button type="button" class="send shut">Close</button>
+  </div>
+</dialog>
 <script>
 (function(){
   var field=document.querySelector('.field'),brief=field.querySelector('.brief');
@@ -230,6 +283,39 @@ a:focus-visible{outline:2px solid var(--ink);outline-offset:4px}
   document.querySelector('.ask').addEventListener('change',function(e){
     var h={tideas:'#minute',tstory:'#longer'}[e.target.id];
     try{history.replaceState(null,'',h||location.pathname)}catch(_){}
+  });
+})();
+</script>
+<script>
+(function(){
+  var KEY='a832c4e8-0e7c-4d58-966c-c03b4a132a1b';  // Web3Forms access key (public by design)
+  var open=document.querySelector('header a'),d=document.querySelector('.note'),f=d.querySelector('form'),done=d.querySelector('.done'),err=f.querySelector('.err'),send=f.querySelector('.send');
+  var live=/(^|\.)debrachiang\.com$/.test(location.hostname);
+  if(!d.showModal||(live&&!KEY))return;            // no key on the live site: the link simply goes to LinkedIn
+  // The form replaces the link completely, so nothing can also follow it to LinkedIn
+  open.removeAttribute('href');open.removeAttribute('target');open.removeAttribute('rel');open.tabIndex=0;
+  open.setAttribute('role','button');open.setAttribute('aria-haspopup','dialog');open.setAttribute('aria-label','Message me');
+  function show(e){e.preventDefault();f.hidden=false;done.hidden=true;err.textContent='';mark(f.message,'');mark(f.email,'');d.showModal();d.focus()}  // focus the window itself, so no field looks selected until it is chosen
+  open.addEventListener('click',show);
+  open.addEventListener('keydown',function(e){if(e.key===' '||e.key==='Enter')show(e)});
+  d.addEventListener('mousedown',function(e){if(e.target===d&&!f.message.value){var b=d.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)d.close()}});
+  d.querySelector('.x').onclick=d.querySelector('.shut').onclick=function(){d.close()};
+  function mark(el,t){var p=document.getElementById(el.id+'-e');p.hidden=!t;p.lastChild.textContent=t;if(t)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid')}
+  function check(el){var v=el.value.trim();
+    if(el===f.message)return v?'':'Write a short message first.';
+    return !v?'Add your email so I can reply.':el.checkValidity()?'':'This email looks incomplete.'}
+  function ok(){f.reset();f.hidden=true;done.hidden=false;done.focus()}
+  f.addEventListener('input',function(e){if(e.target.hasAttribute('aria-invalid')&&!check(e.target))mark(e.target,'');err.textContent=''});
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var wrong=[f.message,f.email].filter(function(el){var t=check(el);mark(el,t);return t});
+    if(wrong.length){wrong[0].focus();return}
+    if(!KEY){ok();return}
+    send.disabled=true;send.textContent='Sending';
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify({access_key:KEY,subject:'New message from debrachiang.com',from_name:'debrachiang.com',email:f.email.value.trim(),message:f.message.value.trim(),botcheck:f.botcheck.checked})})
+    .then(function(r){return r.json()}).then(function(j){if(!j.success)throw 0;ok()})
+    .catch(function(){err.textContent='That didn\u2019t send. Your message is still here, so please try again or email hello@debrachiang.com.'})
+    .then(function(){send.disabled=false;send.textContent='Send'});
   });
 })();
 </script>
